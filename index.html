@@ -6,230 +6,489 @@
 <title>马晓东 · 课程成果导航</title>
 <style>
   :root {
-    --bg: #f6f7f9;
+    --bg: #f4f6fa;
+    --bg-grad: radial-gradient(1200px 600px at 80% -10%, #dbe7ff 0%, transparent 60%),
+               radial-gradient(900px 500px at 0% 0%, #e6f0ff 0%, transparent 55%);
     --card: #ffffff;
-    --ink: #1a1d21;
-    --sub: #6b7280;
-    --line: #e5e7eb;
+    --ink: #14181f;
+    --sub: #6a7381;
+    --faint: #98a1ae;
+    --line: #e4e8ef;
+    --line-strong: #d3d9e3;
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+    --shadow-md: 0 10px 26px -10px rgba(16, 24, 40, .18), 0 2px 6px rgba(16, 24, 40, .06);
     --accent: #2f6fed;
-    --accent-soft: #eaf1ff;
-    --shadow: 0 1px 3px rgba(16, 24, 40, .06), 0 1px 2px rgba(16, 24, 40, .04);
+    --chip: #eef2f8;
+    --chip-ink: #4a5462;
+    --g1: #2f6fed; --g2: #0e9f6e; --g3: #d97706;
+    --g4: #7c3aed; --g5: #db2777; --g6: #0891b2;
+    --radius: 14px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #121417;
-      --card: #1b1e23;
-      --ink: #e8eaed;
-      --sub: #9aa3af;
-      --line: #2b2f36;
-      --accent: #7aa2ff;
-      --accent-soft: #1f2a44;
-      --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+      --bg: #0e1116;
+      --bg-grad: radial-gradient(1200px 600px at 80% -10%, #16233f 0%, transparent 60%),
+                 radial-gradient(900px 500px at 0% 0%, #131c33 0%, transparent 55%);
+      --card: #161a21;
+      --ink: #eceff3;
+      --sub: #9aa4b2;
+      --faint: #6f7a89;
+      --line: #232932;
+      --line-strong: #2f3742;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+      --shadow-md: 0 12px 28px -10px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .35);
+      --accent: #6c9bff;
+      --chip: #1e242d;
+      --chip-ink: #a9b3c1;
+      --g1: #6c9bff; --g2: #34d399; --g3: #fbbf24;
+      --g4: #a78bfa; --g5: #f472b6; --g6: #22d3ee;
     }
   }
+
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    padding: 0;
     background: var(--bg);
+    background-image: var(--bg-grad);
+    background-repeat: no-repeat;
     color: var(--ink);
     font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 72px; }
-  header { margin-bottom: 32px; }
-  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -.01em; }
-  .meta { color: var(--sub); font-size: 14px; }
-  .meta b { color: var(--ink); font-weight: 600; }
-  h2 {
-    font-size: 13px;
-    letter-spacing: .06em;
-    color: var(--sub);
-    font-weight: 600;
-    margin: 36px 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line);
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 24px 88px; }
+
+  /* 顶部彩条 */
+  body::before {
+    content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30;
+    background: linear-gradient(90deg, var(--g1), var(--g4), var(--g5), var(--g3), var(--g2), var(--g6));
   }
-  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  li a {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 16px 18px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    text-decoration: none;
-    color: inherit;
-    transition: border-color .15s, transform .15s;
+
+  header { margin-bottom: 34px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    background: var(--chip); color: var(--chip-ink);
+    font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    margin-bottom: 16px;
   }
-  li a:hover { border-color: var(--accent); transform: translateY(-1px); }
-  li a:hover .title { color: var(--accent); }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--g2); }
+  h1 {
+    font-size: clamp(28px, 4.4vw, 40px);
+    line-height: 1.2; margin: 0 0 14px;
+    letter-spacing: -.02em; font-weight: 700;
+    background: linear-gradient(100deg, var(--g1) 0%, var(--g4) 48%, var(--g5) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .lede { color: var(--sub); margin: 0 0 20px; max-width: 62ch; font-size: 15.5px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    padding: 7px 13px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm); font-size: 13px; color: var(--sub);
+  }
+  .stat b { color: var(--sc, var(--ink)); font-size: 14.5px; font-weight: 700; }
+  .stat:nth-child(1) { --sc: var(--g1); }
+  .stat:nth-child(2) { --sc: var(--g4); }
+  .stat:nth-child(3) { --sc: var(--g2); }
+  .stat { border-left: 3px solid var(--sc, var(--line)); }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    margin: 0 -24px 26px; padding: 12px 24px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .toolbar.stuck { border-bottom-color: var(--line); }
+  .toolbar-inner { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+  .search { position: relative; flex: 1 1 220px; min-width: 0; }
+  .search svg {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; color: var(--faint); pointer-events: none;
+  }
+  .search input {
+    width: 100%; padding: 9px 12px 9px 36px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+    font: inherit; font-size: 14px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, .18);
+  }
+
+  .count { font-size: 13px; color: var(--sub); white-space: nowrap; }
+  .count b { color: var(--ink); font-weight: 700; }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--card); color: var(--chip-ink);
+    padding: 5px 11px; border-radius: 999px; font: inherit; font-size: 12.5px;
+    font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .chip:hover { border-color: var(--line-strong); }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--accent)); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+  section { margin-top: 40px; scroll-margin-top: 130px; }
+  .sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .sec-bar { width: 4px; height: 18px; border-radius: 2px; background: var(--c); }
+  h2 { font-size: 15.5px; margin: 0; font-weight: 700; letter-spacing: .01em; color: var(--c); }
+  .sec-n {
+    margin-left: auto; font-size: 12px; font-weight: 600;
+    padding: 2px 9px; border-radius: 999px;
+    color: var(--c); border: 1px solid currentColor; opacity: .75;
+    font-variant-numeric: tabular-nums;
+  }
+  .sec-line {
+    height: 1px; margin: 0 0 14px; border: 0;
+    background: linear-gradient(90deg, var(--c), transparent 70%);
+    opacity: .3;
+  }
+
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+  .card {
+    position: relative; display: flex; gap: 13px; align-items: flex-start;
+    padding: 16px 16px 15px; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm); text-decoration: none; color: inherit;
+    transition: transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .18s, border-color .18s;
+  }
+  .card::after {
+    content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px;
+    border-radius: 0 2px 2px 0; background: var(--c); opacity: 0; transition: opacity .18s;
+  }
+  .card:hover {
+    transform: translateY(-2px); border-color: var(--c); box-shadow: var(--shadow-md);
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--c) 5%, transparent) 0%, transparent 62%);
+  }
+  .card:hover::after { opacity: 1; }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   .no {
-    flex: 0 0 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    display: grid;
-    place-items: center;
-    margin-top: 1px;
+    flex: 0 0 30px; height: 30px; border-radius: 9px;
+    display: grid; place-items: center;
+    background: var(--c); color: #fff;
+    font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 6px -1px color-mix(in srgb, var(--c) 45%, transparent);
+    transition: transform .18s, box-shadow .18s;
   }
+  .card:hover .no { transform: scale(1.08); }
+
   .body { min-width: 0; flex: 1; }
-  .title { font-weight: 600; margin-bottom: 2px; transition: color .15s; }
+  .title { font-weight: 600; font-size: 14.5px; line-height: 1.45; margin-bottom: 5px; transition: color .18s; }
+  .card:hover .title { color: var(--c); }
   .url {
-    color: var(--sub);
-    font-size: 13px;
-    word-break: break-all;
+    color: var(--faint); font-size: 12px; line-height: 1.5;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
+    overflow: hidden; word-break: break-all;
   }
   .tag {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 1px 7px;
-    font-size: 11px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 600;
-    vertical-align: 1px;
+    display: inline-block; margin-left: 6px; padding: 1px 7px;
+    font-size: 11px; border-radius: 999px; font-weight: 600;
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    color: var(--c); vertical-align: 1px;
   }
+  .arrow {
+    flex: 0 0 auto; width: 16px; height: 16px; color: var(--faint);
+    opacity: 0; transform: translate(-3px, 3px);
+    transition: opacity .18s, transform .18s, color .18s; margin-top: 6px;
+  }
+  .card:hover .arrow { opacity: 1; transform: translate(0, 0); color: var(--c); }
+
+  .empty {
+    display: none; text-align: center; padding: 56px 20px;
+    color: var(--sub); border: 1px dashed var(--line-strong); border-radius: var(--radius);
+  }
+  .empty.show { display: block; }
+  .empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 6px; }
+
   footer {
-    margin-top: 44px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    color: var(--sub);
-    font-size: 13px;
+    margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--line);
+    color: var(--faint); font-size: 12.5px; line-height: 1.7;
+  }
+  footer a { color: var(--sub); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  footer a:hover { color: var(--accent); border-color: var(--accent); }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 40px 16px 64px; }
+    .toolbar { margin: 0 -16px 22px; padding: 10px 16px; }
+    .arrow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <header>
+    <div class="eyebrow"><span class="dot"></span>数据资产导论 · 课程成果</div>
     <h1>马晓东 · 课程成果导航</h1>
-    <p class="meta">学号 <b>202415008981</b> · 数据资产导论 · 共 <b>18</b> 个成果链接，按课程表格列顺序排列</p>
+    <p class="lede">本学期的三维建模、数字孪生、数据采集与交互应用成果汇总。顺序与课程表格的列顺序一致，可按分类筛选或直接搜索。</p>
+    <div class="stats">
+      <span class="stat"><b>18</b> 个成果链接</span>
+      <span class="stat"><b>6</b> 个分类</span>
+      <span class="stat">学号 <b>202415008981</b></span>
+    </div>
   </header>
 
-  <h2>校园与场景三维模型</h2>
-  <ol>
-    <li><a href="https://haikou-campus-3d-39900.app.workbuddy.host/?sharecode=CLDRCCDK4K" target="_blank" rel="noopener">
-      <span class="no">1</span><span class="body">
-        <div class="title">海口经济学院的三维模型</div>
-        <div class="url">https://haikou-campus-3d-39900.app.workbuddy.host/?sharecode=CLDRCCDK4K</div>
-      </span></a></li>
-    <li><a href="https://haikou-pano-campus.app.workbuddy.host/?sharecode=IPK2XLI6ZE" target="_blank" rel="noopener">
-      <span class="no">2</span><span class="body">
-        <div class="title">海经院 720 全景链接</div>
-        <div class="url">https://haikou-pano-campus.app.workbuddy.host/?sharecode=IPK2XLI6ZE</div>
-      </span></a></li>
-    <li><a href="https://dongyuan-canteen-twin.app.workbuddy.host/?sharecode=VAKUL2UBYS" target="_blank" rel="noopener">
-      <span class="no">3</span><span class="body">
-        <div class="title">东苑食堂链接</div>
-        <div class="url">https://dongyuan-canteen-twin.app.workbuddy.host/?sharecode=VAKUL2UBYS</div>
-      </span></a></li>
-  </ol>
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-inner">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="搜索成果名称或网址…" autocomplete="off">
+      </div>
+      <span class="count">显示 <b id="shown">18</b> / 18</span>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip" data-g="all" aria-pressed="true">全部</button>
+      <button class="chip" data-g="g1" style="--c:var(--g1)" aria-pressed="false"><i></i>校园三维模型</button>
+      <button class="chip" data-g="g2" style="--c:var(--g2)" aria-pressed="false"><i></i>25 号任务</button>
+      <button class="chip" data-g="g3" style="--c:var(--g3)" aria-pressed="false"><i></i>数据采集工具</button>
+      <button class="chip" data-g="g4" style="--c:var(--g4)" aria-pressed="false"><i></i>南阳街调研</button>
+      <button class="chip" data-g="g5" style="--c:var(--g5)" aria-pressed="false"><i></i>交互小应用</button>
+      <button class="chip" data-g="g6" style="--c:var(--g6)" aria-pressed="false"><i></i>参考案例</button>
+    </div>
+  </div>
 
-  <h2>25 号任务 · 东苑食堂三维模型</h2>
-  <ol start="4">
-    <li><a href="https://workbuddy.link/p/3nAJoIYubSaVvOiKOqlCzv?shareId=6aef3930-3539-46d1-a591-5be152ee37ee&ext2=copy_link" target="_blank" rel="noopener">
-      <span class="no">4</span><span class="body">
-        <div class="title">25 号任务 1 · 使用开源 skill 构建东苑食堂三维模型</div>
-        <div class="url">https://workbuddy.link/p/3nAJoIYubSaVvOiKOqlCzv?shareId=6aef3930-3539-46d1-a591-5be152ee37ee&ext2=copy_link</div>
-      </span></a></li>
-    <li><a href="https://dongyuan-canteen-3d-88633.app.workbuddy.host/?sharecode=VBBULNDLLL" target="_blank" rel="noopener">
-      <span class="no">5</span><span class="body">
-        <div class="title">任务 1 的成果</div>
-        <div class="url">https://dongyuan-canteen-3d-88633.app.workbuddy.host/?sharecode=VBBULNDLLL</div>
-      </span></a></li>
-    <li><a href="https://dongyuan-canteen-3d-09837.app.workbuddy.host/?sharecode=PKG4GC6II4" target="_blank" rel="noopener">
-      <span class="no">6</span><span class="body">
-        <div class="title">25 号任务 2 · Astral3D Editor 一层模型</div>
-        <div class="url">https://dongyuan-canteen-3d-09837.app.workbuddy.host/?sharecode=PKG4GC6II4</div>
-      </span></a></li>
-    <li><a href="https://canteen-f1-digital-twin.app.workbuddy.host/?sharecode=QIK4HEAKMS" target="_blank" rel="noopener">
-      <span class="no">7</span><span class="body">
-        <div class="title">25 号任务 3 · potree-chtemplate 一层数字孪生</div>
-        <div class="url">https://canteen-f1-digital-twin.app.workbuddy.host/?sharecode=QIK4HEAKMS</div>
-      </span></a></li>
-    <li><a href="https://dongyuan-canteen-3d-28824.app.workbuddy.host/?sharecode=4RFBBI5PFL" target="_blank" rel="noopener">
-      <span class="no">8</span><span class="body">
-        <div class="title">25 号任务 4 · three-vue-tres 档口信息面板</div>
-        <div class="url">https://dongyuan-canteen-3d-28824.app.workbuddy.host/?sharecode=4RFBBI5PFL</div>
-      </span></a></li>
-    <li><a href="https://workbuddy.link/p/YXf6l3OHCupcgYqyJr77nq?shareId=0c6f62dd-1f5e-41bb-a042-d1af4079d2e4&ext2=copy_link" target="_blank" rel="noopener">
-      <span class="no">9</span><span class="body">
-        <div class="title">25 号任务 5 · 使用 chili3d 修改东苑食堂 CAD 文件</div>
-        <div class="url">https://workbuddy.link/p/YXf6l3OHCupcgYqyJr77nq?shareId=0c6f62dd-1f5e-41bb-a042-d1af4079d2e4&ext2=copy_link</div>
-      </span></a></li>
-    <li><a href="https://dongyuan-canteen-3d-16753.app.workbuddy.host/?sharecode=3JTIS25Y4Y" target="_blank" rel="noopener">
-      <span class="no">10</span><span class="body">
-        <div class="title">更新后的东苑食堂三维模型链接</div>
-        <div class="url">https://dongyuan-canteen-3d-16753.app.workbuddy.host/?sharecode=3JTIS25Y4Y</div>
-      </span></a></li>
-  </ol>
+  <section data-g="g1" style="--c:var(--g1)">
+    <div class="sec-head"><span class="sec-bar"></span><h2>校园与场景三维模型</h2><span class="sec-n">01 — 03</span></div>
+    <hr class="sec-line">
+    <div class="grid">
+      <a class="card" target="_blank" rel="noopener" href="https://haikou-campus-3d-39900.app.workbuddy.host/?sharecode=CLDRCCDK4K">
+        <span class="no">1</span><span class="body">
+          <div class="title">海口经济学院的三维模型</div>
+          <div class="url">https://haikou-campus-3d-39900.app.workbuddy.host/?sharecode=CLDRCCDK4K</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://haikou-pano-campus.app.workbuddy.host/?sharecode=IPK2XLI6ZE">
+        <span class="no">2</span><span class="body">
+          <div class="title">海经院 720 全景链接</div>
+          <div class="url">https://haikou-pano-campus.app.workbuddy.host/?sharecode=IPK2XLI6ZE</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://dongyuan-canteen-twin.app.workbuddy.host/?sharecode=VAKUL2UBYS">
+        <span class="no">3</span><span class="body">
+          <div class="title">东苑食堂链接</div>
+          <div class="url">https://dongyuan-canteen-twin.app.workbuddy.host/?sharecode=VAKUL2UBYS</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
 
-  <h2>数据采集工具</h2>
-  <ol start="11">
-    <li><a href="https://workbuddy.link/p/LTmCYFgS3msWzqzSvjIpWo?shareId=0cecd38e-b329-4ee4-96d9-ecfe3e1c78c9&ext2=copy_link" target="_blank" rel="noopener">
-      <span class="no">11</span><span class="body">
-        <div class="title">采集数据字段是哪些 · 梳理数据采集工具需求规格</div>
-        <div class="url">https://workbuddy.link/p/LTmCYFgS3msWzqzSvjIpWo?shareId=0cecd38e-b329-4ee4-96d9-ecfe3e1c78c9&ext2=copy_link</div>
-      </span></a></li>
-    <li><a href="https://dongyuan-canteen-collector-05027.app.workbuddy.host/?sharecode=QBAP3FDS4A" target="_blank" rel="noopener">
-      <span class="no">12</span><span class="body">
-        <div class="title">数据采集工具链接</div>
-        <div class="url">https://dongyuan-canteen-collector-05027.app.workbuddy.host/?sharecode=QBAP3FDS4A</div>
-      </span></a></li>
-  </ol>
+  <section data-g="g2" style="--c:var(--g2)">
+    <div class="sec-head"><span class="sec-bar"></span><h2>25 号任务 · 东苑食堂三维模型</h2><span class="sec-n">04 — 10</span></div>
+    <hr class="sec-line">
+    <div class="grid">
+      <a class="card" target="_blank" rel="noopener" href="https://workbuddy.link/p/3nAJoIYubSaVvOiKOqlCzv?shareId=6aef3930-3539-46d1-a591-5be152ee37ee&ext2=copy_link">
+        <span class="no">4</span><span class="body">
+          <div class="title">25 号任务 1 · 使用开源 skill 构建东苑食堂三维模型</div>
+          <div class="url">https://workbuddy.link/p/3nAJoIYubSaVvOiKOqlCzv?shareId=6aef3930-3539-46d1-a591-5be152ee37ee&ext2=copy_link</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://dongyuan-canteen-3d-88633.app.workbuddy.host/?sharecode=VBBULNDLLL">
+        <span class="no">5</span><span class="body">
+          <div class="title">任务 1 的成果</div>
+          <div class="url">https://dongyuan-canteen-3d-88633.app.workbuddy.host/?sharecode=VBBULNDLLL</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://dongyuan-canteen-3d-09837.app.workbuddy.host/?sharecode=PKG4GC6II4">
+        <span class="no">6</span><span class="body">
+          <div class="title">25 号任务 2 · Astral3D Editor 一层模型</div>
+          <div class="url">https://dongyuan-canteen-3d-09837.app.workbuddy.host/?sharecode=PKG4GC6II4</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://canteen-f1-digital-twin.app.workbuddy.host/?sharecode=QIK4HEAKMS">
+        <span class="no">7</span><span class="body">
+          <div class="title">25 号任务 3 · potree-chtemplate 一层数字孪生</div>
+          <div class="url">https://canteen-f1-digital-twin.app.workbuddy.host/?sharecode=QIK4HEAKMS</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://dongyuan-canteen-3d-28824.app.workbuddy.host/?sharecode=4RFBBI5PFL">
+        <span class="no">8</span><span class="body">
+          <div class="title">25 号任务 4 · three-vue-tres 档口信息面板</div>
+          <div class="url">https://dongyuan-canteen-3d-28824.app.workbuddy.host/?sharecode=4RFBBI5PFL</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://workbuddy.link/p/YXf6l3OHCupcgYqyJr77nq?shareId=0c6f62dd-1f5e-41bb-a042-d1af4079d2e4&ext2=copy_link">
+        <span class="no">9</span><span class="body">
+          <div class="title">25 号任务 5 · 使用 chili3d 修改东苑食堂 CAD 文件</div>
+          <div class="url">https://workbuddy.link/p/YXf6l3OHCupcgYqyJr77nq?shareId=0c6f62dd-1f5e-41bb-a042-d1af4079d2e4&ext2=copy_link</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://dongyuan-canteen-3d-16753.app.workbuddy.host/?sharecode=3JTIS25Y4Y">
+        <span class="no">10</span><span class="body">
+          <div class="title">更新后的东苑食堂三维模型链接</div>
+          <div class="url">https://dongyuan-canteen-3d-16753.app.workbuddy.host/?sharecode=3JTIS25Y4Y</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
 
-  <h2>南阳街调研</h2>
-  <ol start="13">
-    <li><a href="https://nanyang-snack-survey.app.workbuddy.host/?sharecode=AJQS4OYHFW" target="_blank" rel="noopener">
-      <span class="no">13</span><span class="body">
-        <div class="title">南阳街数据采集表格</div>
-        <div class="url">https://nanyang-snack-survey.app.workbuddy.host/?sharecode=AJQS4OYHFW</div>
-      </span></a></li>
-    <li><a href="https://nanyang-street-3d-08371.app.workbuddy.host/?sharecode=WB2AMJ53IU" target="_blank" rel="noopener">
-      <span class="no">14</span><span class="body">
-        <div class="title">南洋街三维模型链接</div>
-        <div class="url">https://nanyang-street-3d-08371.app.workbuddy.host/?sharecode=WB2AMJ53IU</div>
-      </span></a></li>
-  </ol>
+  <section data-g="g3" style="--c:var(--g3)">
+    <div class="sec-head"><span class="sec-bar"></span><h2>数据采集工具</h2><span class="sec-n">11 — 12</span></div>
+    <hr class="sec-line">
+    <div class="grid">
+      <a class="card" target="_blank" rel="noopener" href="https://workbuddy.link/p/LTmCYFgS3msWzqzSvjIpWo?shareId=0cecd38e-b329-4ee4-96d9-ecfe3e1c78c9&ext2=copy_link">
+        <span class="no">11</span><span class="body">
+          <div class="title">采集数据字段是哪些 · 梳理数据采集工具需求规格</div>
+          <div class="url">https://workbuddy.link/p/LTmCYFgS3msWzqzSvjIpWo?shareId=0cecd38e-b329-4ee4-96d9-ecfe3e1c78c9&ext2=copy_link</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://dongyuan-canteen-collector-05027.app.workbuddy.host/?sharecode=QBAP3FDS4A">
+        <span class="no">12</span><span class="body">
+          <div class="title">数据采集工具链接</div>
+          <div class="url">https://dongyuan-canteen-collector-05027.app.workbuddy.host/?sharecode=QBAP3FDS4A</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
 
-  <h2>交互小应用</h2>
-  <ol start="15">
-    <li><a href="https://gesture-fruit-ninja-07197.app.workbuddy.host/?sharecode=FXQIK4T3KW" target="_blank" rel="noopener">
-      <span class="no">15</span><span class="body">
-        <div class="title">手势识别小应用</div>
-        <div class="url">https://gesture-fruit-ninja-07197.app.workbuddy.host/?sharecode=FXQIK4T3KW</div>
-      </span></a></li>
-    <li><a href="https://jelly-magnet-match3.app.workbuddy.host/?sharecode=EUN3WILY5A" target="_blank" rel="noopener">
-      <span class="no">16</span><span class="body">
-        <div class="title">小案例的试玩链接 · 果冻磁力三消</div>
-        <div class="url">https://jelly-magnet-match3.app.workbuddy.host/?sharecode=EUN3WILY5A</div>
-      </span></a></li>
-  </ol>
+  <section data-g="g4" style="--c:var(--g4)">
+    <div class="sec-head"><span class="sec-bar"></span><h2>南阳街调研</h2><span class="sec-n">13 — 14</span></div>
+    <hr class="sec-line">
+    <div class="grid">
+      <a class="card" target="_blank" rel="noopener" href="https://nanyang-snack-survey.app.workbuddy.host/?sharecode=AJQS4OYHFW">
+        <span class="no">13</span><span class="body">
+          <div class="title">南阳街数据采集表格</div>
+          <div class="url">https://nanyang-snack-survey.app.workbuddy.host/?sharecode=AJQS4OYHFW</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://nanyang-street-3d-08371.app.workbuddy.host/?sharecode=WB2AMJ53IU">
+        <span class="no">14</span><span class="body">
+          <div class="title">南洋街三维模型链接</div>
+          <div class="url">https://nanyang-street-3d-08371.app.workbuddy.host/?sharecode=WB2AMJ53IU</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
 
-  <h2>参考案例与开源项目</h2>
-  <ol start="17">
-    <li><a href="https://3dmap.ecnu.edu.cn" target="_blank" rel="noopener">
-      <span class="no">17</span><span class="body">
-        <div class="title">可以借鉴的案例 <span class="tag">与 18 同址</span></div>
-        <div class="url">https://3dmap.ecnu.edu.cn</div>
-      </span></a></li>
-    <li><a href="https://3dmap.ecnu.edu.cn" target="_blank" rel="noopener">
-      <span class="no">18</span><span class="body">
-        <div class="title">可以借鉴的开源项目 <span class="tag">与 17 同址</span></div>
-        <div class="url">https://3dmap.ecnu.edu.cn</div>
-      </span></a></li>
-  </ol>
+  <section data-g="g5" style="--c:var(--g5)">
+    <div class="sec-head"><span class="sec-bar"></span><h2>交互小应用</h2><span class="sec-n">15 — 16</span></div>
+    <hr class="sec-line">
+    <div class="grid">
+      <a class="card" target="_blank" rel="noopener" href="https://gesture-fruit-ninja-07197.app.workbuddy.host/?sharecode=FXQIK4T3KW">
+        <span class="no">15</span><span class="body">
+          <div class="title">手势识别小应用</div>
+          <div class="url">https://gesture-fruit-ninja-07197.app.workbuddy.host/?sharecode=FXQIK4T3KW</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://jelly-magnet-match3.app.workbuddy.host/?sharecode=EUN3WILY5A">
+        <span class="no">16</span><span class="body">
+          <div class="title">小案例的试玩链接 · 果冻磁力三消</div>
+          <div class="url">https://jelly-magnet-match3.app.workbuddy.host/?sharecode=EUN3WILY5A</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section data-g="g6" style="--c:var(--g6)">
+    <div class="sec-head"><span class="sec-bar"></span><h2>参考案例与开源项目</h2><span class="sec-n">17 — 18</span></div>
+    <hr class="sec-line">
+    <div class="grid">
+      <a class="card" target="_blank" rel="noopener" href="https://3dmap.ecnu.edu.cn">
+        <span class="no">17</span><span class="body">
+          <div class="title">可以借鉴的案例<span class="tag">与 18 同址</span></div>
+          <div class="url">https://3dmap.ecnu.edu.cn</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="https://3dmap.ecnu.edu.cn">
+        <span class="no">18</span><span class="body">
+          <div class="title">可以借鉴的开源项目<span class="tag">与 17 同址</span></div>
+          <div class="url">https://3dmap.ecnu.edu.cn</div>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">
+    <b>没有匹配的成果</b>换个关键词，或点「全部」看完整列表。
+  </div>
 
   <footer>
-    链接来源：金山文档《数据资产导论-24城规》多维表格「马晓东」行 · 顺序与表格列顺序一致。
+    链接来源：金山文档《数据资产导论-24城规》多维表格「马晓东」行，顺序与表格列顺序一致。<br>
+    仓库：<a href="https://github.com/fESDfedf/maxiaodong-links" target="_blank" rel="noopener">github.com/fESDfedf/maxiaodong-links</a> · 静态单文件，无外部依赖。
   </footer>
 </div>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var shown = document.getElementById('shown');
+  var empty = document.getElementById('empty');
+  var toolbar = document.getElementById('toolbar');
+  var group = 'all';
+
+  function apply() {
+    var kw = q.value.trim().toLowerCase();
+    var n = 0;
+    sections.forEach(function (sec) {
+      var sg = sec.getAttribute('data-g');
+      var visible = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll('.card'), function (c) {
+        var inGroup = group === 'all' || group === sg;
+        var text = (c.querySelector('.title').textContent + ' ' + c.querySelector('.url').textContent).toLowerCase();
+        var ok = inGroup && (!kw || text.indexOf(kw) !== -1);
+        c.style.display = ok ? '' : 'none';
+        if (ok) { visible++; n++; }
+      });
+      sec.style.display = visible ? '' : 'none';
+    });
+    shown.textContent = n;
+    empty.classList.toggle('show', n === 0);
+  }
+
+  q.addEventListener('input', apply);
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      group = chip.getAttribute('data-g');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      apply();
+    });
+  });
+
+  window.addEventListener('scroll', function () {
+    toolbar.classList.toggle('stuck', window.scrollY > 8);
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; apply(); q.blur(); }
+  });
+})();
+</script>
 </body>
 </html>
